@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PhishShield — Phishing Awareness</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#0ea5a4; --muted:#94a3b8; --glass: rgba(255,255,255,0.03);
+      --maxw:1100px; --radius:12px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#071026 0%, #0f1724 60%);color:#e6eef6;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+    .wrap{width:100%;max-width:var(--maxw);padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#065f73);display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav{display:flex;gap:12px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px}
+    nav a.active, nav a:hover{background:var(--glass);color:var(--accent)}
+    main{display:grid;grid-template-columns:1fr;gap:18px}
+    .hero{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:var(--radius);display:flex;align-items:center;gap:18px}
+    .hero-left{flex:1}
+    .hero-right{width:320px;min-width:220px}
+    h1{margin:0;font-size:1.6rem}
+    p.lead{color:var(--muted);margin:8px 0 0}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .tip{padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+    footer{margin-top:18px;color:var(--muted);font-size:0.9rem;padding:12px 0}
+    /* quiz */
+    .quiz-list{display:flex;flex-direction:column;gap:12px}
+    .question{padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent)}
+    .options{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#028090);border:0;color:#042;}
+    /* responsive */
+    @media(max-width:880px){.grid-3{grid-template-columns:repeat(2,1fr)} .hero-right{display:none}}
+    @media(max-width:520px){.grid-3{grid-template-columns:1fr} nav{display:none} header{flex-direction:column;align-items:flex-start;gap:12px}}
+    /* small helpers */
+    .small{font-size:0.9rem;color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);color:var(--muted);font-size:0.85rem}
+    a.link{color:var(--accent);text-decoration:none}
+    .example{display:flex;flex-direction:column;gap:8px}
+    .email{background:#081223;border-radius:8px;padding:12px;border-left:3px solid rgba(255,255,255,0.02)}
+    .highlight{color:#ffd166;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">PS</div>
+        <div>
+          <div style="font-weight:700">PhishShield</div>
+          <div class="small">Know it. Spot it. Stop it.</div>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="#home" class="navlink active">Home</a>
+        <a href="#what" class="navlink">What is Phishing</a>
+        <a href="#examples" class="navlink">Examples</a>
+        <a href="#protect" class="navlink">Protect Yourself</a>
+        <a href="#quiz" class="navlink">Quick Quiz</a>
+        <a href="#report" class="navlink">Report</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="hero card" role="region" aria-label="Home">
+        <div class="hero-left">
+          <h1>Phishing Awareness — Keep your accounts and data safe</h1>
+          <p class="lead">Phishing is a type of social engineering attack where attackers trick you into giving up sensitive info. Learn to recognise real vs fake messages, and what to do if you get one.</p>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn primary" onclick="goTo('#protect')">Learn protection</button>
+            <button class="btn" onclick="goTo('#quiz')">Take quick quiz</button>
+            <a class="btn" href="#examples">See examples</a>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="card">
+            <div style="display:flex;gap:10px;align-items:center">
+              <div style="font-size:24px">🔍</div>
+              <div>
+                <div style="font-weight:700">What to look for</div>
+                <div class="small">Urgent language, unfamiliar senders, suspicious attachments, and fake links.</div>
+              </div>
+            </div>
+            <hr style="border:0;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0">
+            <div class="grid-3">
+              <div class="tip"><div class="pill">Links</div><div class="small">Hover before clicking; check the actual domain.</div></div>
+              <div class="tip"><div class="pill">Attachments</div><div class="small">Unexpected attachments can contain malware — don't open.</div></div>
+              <div class="tip"><div class="pill">Sender</div><div class="small">Look closely at email addresses and reply-to values.</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="what" class="card" role="region" aria-label="What is Phishing" style="margin-top:12px">
+        <h2 style="margin-top:0">What is phishing?</h2>
+        <p class="small">Phishing is when attackers impersonate legitimate organisations or people to trick you into giving personal info (passwords, credit card numbers), downloading malware, or transferring money. Attacks can arrive by email, SMS (smishing), voice calls (vishing), or even on social media.</p>
+        <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+          <div class="card" style="flex:1;min-width:220px">
+            <strong>How it works</strong>
+            <ol class="small">
+              <li>Attacker crafts a convincing message</li>
+              <li>Victim clicks a link or opens an attachment</li>
+              <li>Credentials or data are captured</li>
+              <li>Attacker uses information for fraud or resale</li>
+            </ol>
+          </div>
+          <div class="card" style="flex:1;min-width:220px">
+            <strong>Common targets</strong>
+            <ul class="small">
+              <li>Individual users</li>
+              <li>Work email accounts (for business fraud)</li>
+              <li>Financial accounts</li>
+              <li>Cloud services and social media</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="examples" class="card" role="region" aria-label="Examples" style="margin-top:12px">
+        <h2 style="margin-top:0">Realistic examples</h2>
+        <div class="example">
+          <div class="email">
+            <div style="font-size:0.95rem"><strong>From:</strong> support@paypa1.com</div>
+            <div style="font-size:0.95rem"><strong>Subject:</strong> Account verification required — 24 hours</div>
+            <div class="small">Dear customer, we detected suspicious activity. Please <span class="highlight">verify your account</span> now: http://paypal.verify-login.example</div>
+          </div>
+
+          <div class="email">
+            <div style="font-size:0.95rem"><strong>From:</strong> hr@yourcompany.com</div>
+            <div style="font-size:0.95rem"><strong>Subject:</strong> New Payroll Portal — Action required</div>
+            <div class="small">We updated payroll — please login with single-sign on: http://yourcompany.payroll.example</div>
+          </div>
+        </div>
+        <p class="small" style="margin-top:8px">Note how attackers use lookalike domains, urgency, and familiar names to trick you. Always verify by opening the official site yourself (not via the link).</p>
+      </section>
+
+      <section id="protect" class="card" role="region" aria-label="Protect Yourself" style="margin-top:12px">
+        <h2 style="margin-top:0">How to protect yourself — practical steps</h2>
+        <div style="display:grid;grid-template-columns:1fr 300px;gap:12px">
+          <div>
+            <ul class="small">
+              <li><strong>Check the sender:</strong> Look at the full email address and reply-to. Don’t trust display names.</li>
+              <li><strong>Hover links:</strong> Hover to see the real URL. If it doesn’t match the site, don’t click.</li>
+              <li><strong>Two-factor authentication (2FA):</strong> Enable 2FA for accounts — it stops most account takeovers.</li>
+              <li><strong>Verify by other channels:</strong> If a bank or service contacts you, call the official number from their website.</li>
+              <li><strong>Keep software updated:</strong> Patches close vulnerabilities attackers exploit.</li>
+              <li><strong>Use a password manager:</strong> It prevents credential reuse and auto-fills only on correct domains.</li>
+              <li><strong>Don’t rush:</strong> Scare/urgent messages are a common trick.</li>
+            </ul>
+            <div style="margin-top:12px">
+              <button class="btn" onclick="downloadChecklist()">Download quick checklist</button>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <strong>If you clicked a suspicious link</strong>
+              <ol class="small">
+                <li>Disconnect from the network if you suspect malware.</li>
+                <li>Change passwords from a different device.</li>
+                <li>Scan your device with reputable antivirus.</li>
+                <li>Report the message to your provider or IT team.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz" class="card" role="region" aria-label="Quick Quiz" style="margin-top:12px">
+        <h2 style="margin-top:0">Quick quiz — test yourself</h2>
+        <div id="quizArea" class="quiz-list">
+          <!-- Questions rendered by JS -->
+        </div>
+        <div style="margin-top:12px"><button class="btn primary" onclick="submitQuiz()">Submit answers</button> <span id="score" class="small" style="margin-left:10px"></span></div>
+      </section>
+
+      <section id="report" class="card" role="region" aria-label="Report" style="margin-top:12px">
+        <h2 style="margin-top:0">Report a phishing message</h2>
+        <p class="small">If you received a phishing message, report it to your email provider, your workplace IT, or local cybercrime unit. Below is an example of information to collect.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div>
+            <label class="small">Sender email</label><input id="sender" style="width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit">
+            <label class="small" style="margin-top:8px">Subject</label><input id="subject" style="width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit">
+            <label class="small" style="margin-top:8px">Message (copy)</label><textarea id="body" rows="6" style="width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit"></textarea>
+            <div style="margin-top:8px"><button class="btn" onclick="generateReport()">Generate report text</button></div>
+          </div>
+          <div>
+            <div id="reportText" class="small" style="white-space:pre-wrap;background:#07111a;padding:12px;border-radius:8px;min-height:220px">Report output will appear here.</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>Made with ❤️ for safer inboxes — PhishShield</div>
+        <div class="small">Tips: forward suspicious emails to your provider (eg. phishing@paypal.com) and keep a copy.</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Simple SPA navigation
+    const navlinks = document.querySelectorAll('.navlink');
+    navlinks.forEach(a=>a.addEventListener('click',(e)=>{navlinks.forEach(n=>n.classList.remove('active')); e.target.classList.add('active')}));
+    function goTo(hash){location.hash = hash; document.querySelectorAll('.navlink').forEach(n=>{ if(n.getAttribute('href')===hash) n.classList.add('active') else n.classList.remove('active') })}
+
+    // Quiz data
+    const quiz = [
+      {q:'You receive an email from your bank asking to verify your account via a link. The email shows the bank logo. What should you do?',
+       options:['Click the link and login to fix problem','Hover the link to check domain and call bank from official site','Reply to the email asking if it is real'],
+       answer:1},
+      {q:'An unexpected attachment comes from a colleague with subject "Invoice". What is the safest action?',
+       options:['Open it; colleagues send attachments','Verify with colleague by chat/phone before opening','Download and scan with any program'],
+       answer:1},
+      {q:'You get a text saying you won a prize and must enter card details to claim. This is likely:',
+       options:['A legitimate reward','A phishing/scam','A bank verification'],
+       answer:1}
+    ];
+
+    function renderQuiz(){
+      const area = document.getElementById('quizArea'); area.innerHTML='';
+      quiz.forEach((item,idx)=>{
+        const div = document.createElement('div'); div.className='question';
+        div.innerHTML = `<div><strong>Q${idx+1}.</strong> ${item.q}</div>`;
+        const opts = document.createElement('div'); opts.className='options';
+        item.options.forEach((opt,optidx)=>{
+          const btn = document.createElement('button'); btn.className='btn'; btn.textContent=opt;
+          btn.onclick = ()=>{ document.querySelectorAll('.question')[idx].querySelectorAll('.btn').forEach(b=>b.classList.remove('selected')); btn.classList.add('selected'); btn.dataset.choice = optidx };
+          opts.appendChild(btn);
+        });
+        div.appendChild(opts); area.appendChild(div);
+      });
+    }
+    renderQuiz();
+
+    function submitQuiz(){
+      const qs = document.querySelectorAll('.question'); let score=0; qs.forEach((q,i)=>{ const sel = q.querySelector('.btn.selected'); if(sel && Number(sel.dataset.choice)===quiz[i].answer) score+=1});
+      document.getElementById('score').textContent = `You scored ${score} / ${quiz.length}`;
+    }
+
+    // Report generator
+    function generateReport(){
+      const s=document.getElementById('sender').value||'[unknown]';
+      const sub=document.getElementById('subject').value||'[no subject]';
+      const b=document.getElementById('body').value||'[no body]';
+      const out = `Report:\nSender: ${s}\nSubject: ${sub}\n\nMessage copy:\n${b}\n\nSuggested actions:\n- Forward full original headers to your provider/IT.\n- Change passwords if you clicked links.\n- Run a security scan.`;
+      document.getElementById('reportText').textContent = out;
+    }
+
+    // Checklist PDF (very small blob generation)
+    function downloadChecklist(){
+      const txt = `Phishing checklist:\n- Do not click unexpected links.\n- Hover links to check domain.\n- Verify sender by other channels.\n- Enable 2FA on important accounts.\n- Use a password manager.`;
+      const blob = new Blob([txt],{type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='phishing-checklist.txt'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }
+
+    // Friendly anchor scrolling
+    if(location.hash) setTimeout(()=>{ const el=document.querySelector(location.hash); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },200);
+  </script>
+  <!-- Survey Section -->
+  <section id="survey" class="section">
+    <h2>Survey Results on Phishing Awareness</h2>
+    <p>Here are the survey responses collected from 171 participants.</p>
+
+    <div class="survey-images">
+      <img src="c:\Users\yash thakur\OneDrive\Desktop\image\WhatsApp Image 2025-11-14 at 3.47.16 PM.jpeg" alt="Survey chart 1" />
+      <img src="c:\Users\yash thakur\Downloads\WhatsApp Image 2025-11-14 at 3.49.09 PM.jpeg" alt="Survey Chart 2" />
+      <img src="c:\Users\yash thakur\Downloads\WhatsApp Image 2025-11-14 at 3.48.32 PM.jpeg" alt="Survey Chart 3" />
+      <img src="c:\Users\yash thakur\Downloads\WhatsApp Image 2025-11-14 at 3.47.52 PM.jpeg" alt="Survey Chart 4" />
+    </div>
+  </section>
+
+</body>
+</html>
